@@ -1,0 +1,186 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft Yahei", sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* 颜色变量 */
+:root {
+    --primary-color: #0F5132; /* 墨绿色，体现清真/稳重 */
+    --accent-color: #D4AF37;  /* 金色，体现高级感 */
+    --light-bg: #F8F9FA;
+    --text-white: #fff;
+}
+
+/* 导航栏 */
+header {
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.highlight { color: var(--accent-color); }
+
+nav ul { display: flex; gap: 20px; }
+nav a { font-weight: 500; transition: color 0.3s; }
+nav a:hover { color: var(--primary-color); }
+
+.btn-reserve {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 5px;
+}
+
+/* 首屏海报 */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?restaurant,food'); /* 占位图 */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h2 { font-size: 3rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+
+.btn-main {
+    background-color: var(--accent-color);
+    color: #000;
+    padding: 12px 30px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-main:hover { background-color: #bfa13f; }
+
+/* 通用板块样式 */
+.section-padding { padding: 4rem 0; }
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--accent-color);
+    margin: 10px auto 0;
+}
+
+/* 菜单网格 */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.menu-item {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s;
+    border-radius: 8px;
+}
+
+.menu-item:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+.menu-img {
+    height: 200px;
+    background: #ddd;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.menu-item h3 { margin-bottom: 10px; color: var(--primary-color); }
+.price {
+    display: block;
+    margin-top: 15px;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* 关于我们 */
+.bg-light { background-color: var(--light-bg); }
+.about-text {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+}
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* 页脚 */
+footer {
+    background: #222;
+    color: #fff;
+    padding: 3rem 0 1rem;
+    text-align: center;
+}
+.footer-content h3 { color: var(--accent-color); margin-bottom: 1rem; }
+.footer-content p { margin-bottom: 0.5rem; color: #ccc; }
+.copyright {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: #666;
+    border-top: 1px solid #333;
+    padding-top: 1rem;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .hero h2 { font-size: 2rem; }
+    nav ul { font-size: 0.9rem; gap: 10px; }
+    .features { flex-direction: column; align-items: center; gap: 10px; }
+}
